@@ -7,11 +7,11 @@ Convierte un email dejado en un formulario del blog en una guía en PDF, una cue
 
 Cada 10 minutos, de a un contacto:
 
-1. Toma los contactos de Keila con `data.origen = cta-guia` que todavía no se atendieron, hasta 20 por corrida.
+1. Toma los contactos de Keila con `data.origen = cta-guia` que todavía no se atendieron, hasta 20 por corrida. Un contacto con email o idioma inválido queda con `estado = rechazado` para no trabar la página.
 2. Busca el email en authentik.
 3. Un miembro recibe la guía y un botón al evento. Cualquier otra persona recibe la guía y una invitación de un uso, válida 7 días y atada a su email.
 4. Marca el contacto en Keila (`estado`, `usuario`, `pdfs_enviados`).
-5. Una segunda rama toma miembros e invitados de los últimos 8 días, busca su cuenta de Discourse por usuario y los anota **going** en un evento de [discourse-calendar](https://meta.discourse.org/t/discourse-post-event/69776).
+5. Una segunda rama toma miembros e invitados de los últimos 8 días, busca su cuenta de Discourse por usuario y los anota **going** en un evento de [discourse-calendar](https://meta.discourse.org/t/discourse-post-event/69776). Quien todavía no tiene cuenta se vuelve a revisar cada 20 minutos (`evento_revisado`); un usuario que Discourse no puede encontrar queda con `evento = omitido`.
 
 El enlace de invitación viaja solo dentro del email (`assigns` de Keila); nunca se guarda en Keila.
 

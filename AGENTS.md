@@ -12,7 +12,7 @@ One n8n workflow that sends the blog CTA guide by email through Keila, invites n
 ## Rules
 
 - English in code and comments. Comments explain only the why, in one line.
-- Keila data fields (`origen`, `estado`, `usuario`, `pdfs_enviados`, `evento`) and authentik names (`cta-alta-*`) match production: renaming them needs a migration there first.
+- Keila data fields (`origen`, `estado`, `usuario`, `pdfs_enviados`, `evento`, `evento_revisado`) and authentik names (`cta-alta-*`) match production: renaming them needs a migration there first.
 - Export from n8n, then replace Config values, drop credential ids and the error workflow id before committing. Raw exports never enter this repository.
 - After editing the live workflow, publish it again.
 - No secrets, no `.env`, no test contacts or their ids, no nginx config.

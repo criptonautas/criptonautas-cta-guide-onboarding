@@ -7,11 +7,11 @@ Turns an email left in a blog form into a guide PDF, a community account and a s
 
 Every 10 minutes, one contact at a time:
 
-1. Takes Keila contacts with `data.origen = cta-guia` that have not been handled yet, at most 20 per run.
+1. Takes Keila contacts with `data.origen = cta-guia` that have not been handled yet, at most 20 per run. A contact with a bad email or language is marked `estado = rechazado` so it does not hold the page.
 2. Looks the email up in authentik.
 3. A member gets the guide and a button to the event. Anyone else gets the guide and a single-use invitation, valid for 7 days and tied to their email.
 4. Marks the contact in Keila (`estado`, `usuario`, `pdfs_enviados`).
-5. A second branch takes members and invited people from the last 8 days, finds their Discourse account by username and marks them **going** on a [discourse-calendar](https://meta.discourse.org/t/discourse-post-event/69776) event.
+5. A second branch takes members and invited people from the last 8 days, finds their Discourse account by username and marks them **going** on a [discourse-calendar](https://meta.discourse.org/t/discourse-post-event/69776) event. Anyone without an account yet is checked again every 20 minutes (`evento_revisado`); a username Discourse cannot match is marked `evento = omitido`.
 
 The invitation link travels only inside the email (Keila `assigns`); it is never stored in Keila.
 
