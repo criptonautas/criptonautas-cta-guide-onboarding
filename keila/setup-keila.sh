@@ -19,7 +19,8 @@ K=$KEILA_URL/api/v1
 
 api() {
   local o
-  o=$(curl -sS --fail-with-body --max-time 30 -H "Authorization: Bearer $KEILA_API_KEY" -H 'Content-Type: application/json' "$@") ||
+  # Header from a file descriptor: the key never shows up in curl's argv (ps, /proc).
+  o=$(curl -sS --fail-with-body --max-time 30 -H @<(printf 'Authorization: Bearer %s\n' "$KEILA_API_KEY") -H 'Content-Type: application/json' "$@") ||
     { printf '%s\n' "$o" >&2; return 1; }
   printf '%s\n' "$o"
 }
