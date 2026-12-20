@@ -1,0 +1,96 @@
+# Sign-up by single-use invitation from the blog CTA (n8n workflow cta-guia-onboarding).
+# Import in authentik: Customization > Blueprints > Create > Local/Upload, or Flows > Import.
+# The person fills in nothing: email, username and name come in the invitation's fixed_data.
+# Stage and flow names are kept as deployed: renaming them would create duplicates on re-apply.
+version: 1
+metadata:
+  name: criptonautas-cta-alta
+  labels:
+    blueprints.goauthentik.io/description: Alta sin formulario por invitación de un uso (CTA guía)
+entries:
+  - model: authentik_flows.flow
+    id: flujo
+    identifiers:
+      slug: cta-alta
+    attrs:
+      name: Alta por invitación (CTA guía)
+      title: Bienvenida a Criptonautas
+      designation: enrollment
+      authentication: require_unauthenticated
+
+  - model: authentik_stages_invitation.invitationstage
+    id: invitacion
+    identifiers:
+      name: cta-alta-invitacion
+    attrs:
+      continue_flow_without_invitation: false
+
+  - model: authentik_stages_user_write.userwritestage
+    id: crear-usuario
+    identifiers:
+      name: cta-alta-crear-usuario
+    attrs:
+      user_creation_mode: always_create
+      create_users_as_inactive: false
+      user_type: internal
+      user_path_template: users/cta
+
+  - model: authentik_stages_user_login.userloginstage
+    id: iniciar-sesion
+    identifiers:
+      name: cta-alta-iniciar-sesion
+    attrs:
+      session_duration: days=30
+
+  - model: authentik_stages_redirect.redirectstage
+    id: a-la-comunidad
+    identifiers:
+      name: cta-alta-a-la-comunidad
+    attrs:
+      mode: static
+      target_static: https://forum.example.com/auth/oidc
+      keep_context: false
+
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flujo
+      stage: !KeyOf invitacion
+      order: 10
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flujo
+      stage: !KeyOf crear-usuario
+      order: 20
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flujo
+      stage: !KeyOf iniciar-sesion
+      order: 30
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flujo
+      stage: !KeyOf a-la-comunidad
+      order: 40
+
+  # n8n service account: only creates and reads invitations, and looks up users by email.
+  # Create its token (intent API) by hand in Directory > Tokens for the user cta-n8n.
+  - model: authentik_rbac.role
+    id: rol-n8n
+    identifiers:
+      name: cta-n8n-invitaciones
+    attrs:
+      permissions:
+        - authentik_stages_invitation.add_invitation
+        - authentik_stages_invitation.view_invitation
+        - authentik_core.view_user
+
+  - model: authentik_core.user
+    identifiers:
+      username: cta-n8n
+    attrs:
+      name: n8n - invitaciones del CTA
+      type: service_account
+      path: services
+      is_active: true
+      roles:
+        - !KeyOf rol-n8n

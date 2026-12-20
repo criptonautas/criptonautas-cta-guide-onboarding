@@ -1,0 +1,1005 @@
+{
+  "name": "cta-guia-onboarding",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "executionTimeout": 600,
+    "binaryMode": "separate"
+  },
+  "tags": [],
+  "description": "CTA guide: every 10 minutes, Keila contacts from the blog CTA get the guide PDF; anyone not in Authentik also gets a single-use invitation, and both are marked going on a Discourse event. Fill in the CAMBIAR- values in Config and the credentials before publishing.",
+  "connections": {
+    "Every 10 minutes": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch pending CTA contacts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Event configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch pending CTA contacts": {
+      "main": [
+        [
+          {
+            "node": "One item per contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per contact": {
+      "main": [
+        [
+          {
+            "node": "Keep valid email and language",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep valid email and language": {
+      "main": [
+        [
+          {
+            "node": "One contact at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up Authentik user": {
+      "main": [
+        [
+          {
+            "node": "Already a member?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already a member?": {
+      "main": [
+        [
+          {
+            "node": "Member: no invitation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Authentik invitation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Member: no invitation": {
+      "main": [
+        [
+          {
+            "node": "Send PDFs email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send PDFs email": {
+      "main": [
+        [
+          {
+            "node": "Mark contact handled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark contact handled": {
+      "main": [
+        [
+          {
+            "node": "One contact at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One contact at a time": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Look up Authentik user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Authentik invitation": {
+      "main": [
+        [
+          {
+            "node": "New user: invitation link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New user: invitation link": {
+      "main": [
+        [
+          {
+            "node": "Send PDFs email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event configured?": {
+      "main": [
+        [
+          {
+            "node": "Fetch contacts awaiting event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch contacts awaiting event": {
+      "main": [
+        [
+          {
+            "node": "One awaiting contact per item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One awaiting contact per item": {
+      "main": [
+        [
+          {
+            "node": "Keep valid awaiting contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep valid awaiting contacts": {
+      "main": [
+        [
+          {
+            "node": "One awaiting contact at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One awaiting contact at a time": {
+      "main": [
+        null,
+        [
+          {
+            "node": "Find Discourse user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Discourse user": {
+      "main": [
+        [
+          {
+            "node": "Has Discourse account?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Discourse account?": {
+      "main": [
+        [
+          {
+            "node": "Add to event as going",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "One awaiting contact at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to event as going": {
+      "main": [
+        [
+          {
+            "node": "Mark joined event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark joined event": {
+      "main": [
+        [
+          {
+            "node": "One awaiting contact at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "9c94f4d7-bffe-4188-913e-0fe8212fb2cf",
+      "name": "Every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-keila",
+              "name": "keila",
+              "value": "https://keila.example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-authentik",
+              "name": "authentik",
+              "value": "https://auth.example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-discourse",
+              "name": "discourse",
+              "value": "https://forum.example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfg-sender",
+              "name": "sender_id",
+              "value": "CAMBIAR-keila-sender-id",
+              "type": "string"
+            },
+            {
+              "id": "cfg-tpl-es",
+              "name": "template_es",
+              "value": "CAMBIAR-keila-template-es",
+              "type": "string"
+            },
+            {
+              "id": "cfg-tpl-en",
+              "name": "template_en",
+              "value": "CAMBIAR-keila-template-en",
+              "type": "string"
+            },
+            {
+              "id": "cfg-subj-es",
+              "name": "asunto_es",
+              "value": "Tu guía: cripto sin intermediarios",
+              "type": "string"
+            },
+            {
+              "id": "cfg-subj-en",
+              "name": "asunto_en",
+              "value": "Your guide: crypto peer to peer",
+              "type": "string"
+            },
+            {
+              "id": "cfg-flow-pk",
+              "name": "flow_pk",
+              "value": "CAMBIAR-authentik-flow-pk",
+              "type": "string"
+            },
+            {
+              "id": "cfg-flow-slug",
+              "name": "flow_slug",
+              "value": "cta-alta",
+              "type": "string"
+            },
+            {
+              "id": "cfg-event",
+              "name": "event_post_id",
+              "value": "CAMBIAR-discourse-event-post-id",
+              "type": "string"
+            },
+            {
+              "id": "cfg-max",
+              "name": "max_por_corrida",
+              "value": 20,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3f90d6f2-832a-4e64-b5ef-6db127924ebd",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        128
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.keila }}/api/v1/contacts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "filter",
+              "value": "{\"data.origen\":\"cta-guia\",\"data.estado\":{\"$empty\":true},\"status\":\"active\"}"
+            },
+            {
+              "name": "paginate[page]",
+              "value": "0"
+            },
+            {
+              "name": "paginate[page_size]",
+              "value": "={{ $json.max_por_corrida }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "d92641a9-6516-4a98-94f3-e4d682d0dda8",
+      "name": "Fetch pending CTA contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        128
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "keila-cta-onboarding"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "id": "6e2d97be-b0ae-470a-8639-0e0bd203bb8e",
+      "name": "One item per contact",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ /^[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+$/.test($json.email ?? \"\") && [\"es\", \"en\"].includes($json.data?.lang) && /^[A-Za-z0-9_-]+$/.test($json.id ?? \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aa796bfd-91ee-45cd-bbc2-f6433c6273a8",
+      "name": "Keep valid email and language",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.authentik }}/api/v3/core/users/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "page_size",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ab566358-24eb-407d-b408-d24c01fe0075",
+      "name": "Look up Authentik user",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1024,
+        224
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "authentik-cta-invitations"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.pagination.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3c8469e3-e10a-48eb-a0e0-28b30de1f7a6",
+      "name": "Already a member?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m-url",
+              "name": "invite_url",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dfc418ca-88c3-457c-a527-dba962545abe",
+      "name": "Member: no invitation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1696,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.keila }}/api/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ data: { contact_id: $('One contact at a time').item.json.id, sender_id: $('Config').first().json.sender_id, type: 'html', template_id: $('One contact at a time').item.json.data.lang === 'en' ? $('Config').first().json.template_en : $('Config').first().json.template_es, subject: $('One contact at a time').item.json.data.lang === 'en' ? $('Config').first().json.asunto_en : $('Config').first().json.asunto_es, assigns: { invite_url: $json.invite_url } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "5094dff7-92c9-4c23-903d-b306b660fec6",
+      "name": "Send PDFs email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1920,
+        224
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "keila-cta-onboarding"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Config').first().json.keila }}/api/v1/contacts/{{ $('One contact at a time').item.json.id }}/data",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ data: { estado: $('Look up Authentik user').item.json.pagination.count > 0 ? 'miembro' : 'invitado', usuario: $('Look up Authentik user').item.json.pagination.count > 0 ? $('Look up Authentik user').item.json.results[0].username : $('Create Authentik invitation').item.json.fixed_data.username, pdfs_enviados: $now.toUTC().toISO() } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "88f845dd-8661-4895-bc51-ebb8e723ceb9",
+      "name": "Mark contact handled",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2144,
+        224
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "keila-cta-onboarding"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "865a942f-bf57-4a07-aa74-c492cd6dd170",
+      "name": "One contact at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        752,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.authentik }}/api/v3/stages/invitation/invitations/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: 'cta-' + $('One contact at a time').item.json.id.toLowerCase().replace(/_/g, '-') + '-' + $now.toMillis(), expires: $now.plus(7, 'days').toISO(), single_use: true, flow: $('Config').first().json.flow_pk, fixed_data: { email: $('One contact at a time').item.json.email, username: ($('One contact at a time').item.json.email.split('@')[0].toLowerCase().replace(/[^a-z0-9_.-]/g, '').replace(/[-_.]{2,}/g, '-').replace(/^[^a-z0-9]+/, '').slice(0, 15).replace(/[^a-z0-9]+$/, '') || 'nauta') + '-' + $now.toMillis().toString(36).slice(-4), name: $('One contact at a time').item.json.email.split('@')[0].slice(0, 40) } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "ef83f947-5415-4c5a-b0a7-cadd4bcd7c91",
+      "name": "Create Authentik invitation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1472,
+        320
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "authentik-cta-invitations"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i-url",
+              "name": "invite_url",
+              "value": "={{ $('Config').first().json.authentik }}/if/flow/{{ $('Config').first().json.flow_slug }}/?itoken={{ $json.pk }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "26fdca96-b416-4b4a-a2a8-9d9c69a6f6af",
+      "name": "New user: invitation link",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1696,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CTA guía: PDFs + entrada a la comunidad + evento\nCada 10 min, de a un contacto (`data.origen = cta-guia`):\n- Sin `data.estado`: miembro de Authentik → email con PDFs y botón al evento; nuevo → invitación (un uso, 7 días, email fijo) y email con PDFs y su enlace. El enlace solo viaja en el email (`assigns`). Se guarda `data.usuario`.\n- Miembro o invitado con cuenta en Discourse (busca `/u/{usuario}.json`) y sin `data.evento` → queda **going** en el evento solo, sin clics.\nAntes de activar: completar los `CAMBIAR-…` de **Config** y crear las credenciales `keila-cta-onboarding`, `authentik-cta-invitations` y `discourse-cta-eventos` (key de un solo usuario: `anonist_cta`, sin staff).",
+        "height": 224,
+        "width": 832,
+        "color": 4
+      },
+      "id": "fd2b4294-065c-45e1-ae8d-47eb8c178ea2",
+      "name": "Sticky Note 01d1387f",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ /^\\d+$/.test(String($json.event_post_id)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75a32672-c027-4c81-a474-8d27a686858d",
+      "name": "Event configured?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        496,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.keila }}/api/v1/contacts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "filter",
+              "value": "={{ JSON.stringify({ 'data.origen': 'cta-guia', 'data.estado': { '$in': ['miembro', 'invitado'] }, 'data.evento': { '$empty': true }, 'data.pdfs_enviados': { '$gt': $now.minus(8, 'days').toUTC().toISO() }, status: 'active' }) }}"
+            },
+            {
+              "name": "paginate[page]",
+              "value": "0"
+            },
+            {
+              "name": "paginate[page_size]",
+              "value": "25"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "6bc25af2-a1f6-4cfa-a89e-d8f87d73e38b",
+      "name": "Fetch contacts awaiting event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        560
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "keila-cta-onboarding"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "id": "a2ce890c-d25a-4ad5-a1e3-0569e3ce6727",
+      "name": "One awaiting contact per item",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ /^[A-Za-z0-9_-]+$/.test($json.id ?? \"\") && /^[A-Za-z0-9_.-]{1,60}$/.test($json.data?.usuario ?? \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "39af5d04-f32f-4e0d-a734-964dccdfe148",
+      "name": "Keep valid awaiting contacts",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        1168,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "ebbf410d-264a-4b95-99ff-859cbddeecf7",
+      "name": "One awaiting contact at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1392,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.discourse }}/u/{{ encodeURIComponent($json.data.usuario) }}.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "discourseApi",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "d4928c7e-14ec-49e1-aae3-61a2210a4ea9",
+      "name": "Find Discourse user",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1616,
+        656
+      ],
+      "credentials": {
+        "discourseApi": {
+          "name": "Discourse account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.statusCode === 200 && Number.isInteger($json.body?.user?.id) && String($json.body.user.username).toLowerCase() === $('One awaiting contact at a time').item.json.data.usuario.toLowerCase() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e214b697-efe1-4c91-baa7-2f3d05cd12c7",
+      "name": "Has Discourse account?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1840,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.discourse }}/discourse-post-event/events/{{ $('Config').first().json.event_post_id }}/invitees.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "discourseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ invitee: { status: 'going', user_id: $json.body.user.id } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "529af903-1b45-463d-bd2b-e2e6fee1e6f8",
+      "name": "Add to event as going",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2064,
+        560
+      ],
+      "credentials": {
+        "discourseApi": {
+          "name": "Discourse account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Config').first().json.keila }}/api/v1/contacts/{{ $('One awaiting contact at a time').item.json.id }}/data",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ data: { evento: 'going', evento_en: $now.toUTC().toISO() } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "000058e1-cd4d-45c9-9211-edde51ce2ee6",
+      "name": "Mark joined event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2288,
+        560
+      ],
+      "credentials": {
+        "httpCustomAuth": {
+          "name": "keila-cta-onboarding"
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "52a241d1-5cc9-4145-afea-0dc9210be49d",
+      "name": "Handle one contact",
+      "nodeNames": [
+        "Look up Authentik user",
+        "Already a member?",
+        "Member: no invitation",
+        "Create Authentik invitation",
+        "New user: invitation link",
+        "Send PDFs email",
+        "Mark contact handled"
+      ],
+      "description": "Member or new user in Authentik, invitation if new, one email with the PDFs, then mark the contact in Keila"
+    },
+    {
+      "id": "639bf504-ed23-426b-81c5-c64698bb55cc",
+      "name": "Fetch pending contacts",
+      "nodeNames": [
+        "Fetch pending CTA contacts",
+        "One item per contact",
+        "Keep valid email and language"
+      ],
+      "description": "CTA contacts in Keila not handled yet, at most 20 per run, with a valid email, id and language"
+    },
+    {
+      "id": "c71032c8-c0e7-4688-97c7-d4767da02773",
+      "name": "Fetch contacts awaiting event",
+      "nodeNames": [
+        "Event configured?",
+        "Fetch contacts awaiting event",
+        "One awaiting contact per item",
+        "Keep valid awaiting contacts"
+      ],
+      "description": "Only when Config has an event id: members and invited users from the last 8 days with a saved username, not yet on the event, 25 per run"
+    },
+    {
+      "id": "d1134edc-b202-4f37-96c4-1d6c1f09a1b4",
+      "name": "Join the event",
+      "nodeNames": [
+        "Find Discourse user",
+        "Has Discourse account?"
+      ],
+      "description": "Find the Discourse account by the username saved in Keila (public profile, no staff key); without one yet, the contact waits for the next run"
+    },
+    {
+      "id": "d3f738d7-57d0-4838-89fd-2a1c1db5a942",
+      "name": "Mark going",
+      "nodeNames": [
+        "Add to event as going",
+        "Mark joined event"
+      ],
+      "description": "Mark the user going on the event, then record it in Keila"
+    }
+  ]
+}
